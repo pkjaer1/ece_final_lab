@@ -42,7 +42,7 @@ module stopwatch(
     dff count_bit5(.clk(clk), .reset(rst), .D(next_count[5]), .Q(state[5]));
 
     // flip the output every time we hit 60
-    dff output_flipflop(.clk(clk), .rst(rst), .D(divided_clock ^ reached_sixty), .Q(divided_clock));
+    dff output_flipflop(.clk(clk), .reset(rst), .D(divided_clock ^ reached_sixty), .Q(divided_clock));
 endmodule
 
 
