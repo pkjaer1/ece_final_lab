@@ -10,17 +10,20 @@ module timer(
     wire [5:0] next_state;
     wire [5:0] to_load;
     wire [5:0] dff_input;    
-    
-    assign state = load_value;
+
+    // state is already driven by flip flops we dont need this
+    //assign state = load_value;
     
     assign next_state[0] = ~state[0];
-    assign next_state[1] = state[1] ^ state[0];
+    assign next_state[1] = state[1] ^ ~state[0];
     assign next_state[2] = state[2] ^ (~state[0] & ~state[1]);
     assign next_state[3] = state[3] ^ (~state[0] & ~state[1] & ~state[2]);
     assign next_state[4] = state[4] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3]);
     assign next_state[5] = state[5] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4]);
+
+    wire at_zero = ~(state[0] | state[1] | state[2] | state[3] | state[4] | state[5]);
     
-    mux s1(.sel(en), .A(state), .B(next_state), .y(to_load));
+    mux s1(.sel(en & ~at_zero), .A(state), .B(next_state), .y(to_load));
     mux s2(.sel(load), .A(to_load), .B(load_value), .y(dff_input));
     
     dff state_bit0(.clk(clk), .reset(rst), .D(dff_input[0]), .Q(state[0]));
