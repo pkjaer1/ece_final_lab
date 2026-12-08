@@ -41,7 +41,3 @@ module stopwatch(
     dff count_bit4(.clk(clk), .reset(rst), .D(next_count[4]), .Q(state[4]));
     dff count_bit5(.clk(clk), .reset(rst), .D(next_count[5]), .Q(state[5]));
 endmodule
-
-
-
-
