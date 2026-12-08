@@ -24,9 +24,9 @@ module timer(
     wire at_zero = ~(state[0] | state[1] | state[2] | state[3] | state[4] | state[5]);
 
     // count or hold (en)
-    mux s1(.sel(en & ~at_zero), .A(state), .B(next_state), .y(to_load));
-    // load wins over everything
-    mux s2(.sel(load), .A(to_load), .B(load_value), .y(dff_input));
+    mux run_mux(.sel(en & ~at_zero), .A(state), .B(next_state), .y(to_load));
+    // load wins over counting
+    mux load_mux(.sel(load), .A(to_load), .B(load_value), .y(dff_input));
     
     dff state_bit0(.clk(clk), .reset(rst), .D(dff_input[0]), .Q(state[0]));
     dff state_bit1(.clk(clk), .reset(rst), .D(dff_input[1]), .Q(state[1]));
