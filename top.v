@@ -60,6 +60,10 @@ timer tmr(.clk(clk_1Hz), .rst(btnC), .en(run & mode), .load(load), .load_value(l
 assign led[8:3] = stpwtch_out;
 assign led[15:10] = timer_out;
 
+// ensure the unused LEDs are disabled
+assign led[9]   = 1'b0;
+assign led[2:0] = 3'b000;
+
 //Seven segment shows stopwatch when mode = 0, timer when mode = 1
 mux tosev(.sel(mode), .A(stpwtch_out), .B(timer_out), .y(count));
 
