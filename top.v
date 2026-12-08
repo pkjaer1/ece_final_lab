@@ -51,11 +51,11 @@ wire [5:0] timer_out;
 wire [5:0] count;
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
-stopwatch stpwtch(.clk(clk_1Hz), .rst(btnC_1Hz), .en(run & ~mode), .state(stpwtch_out));
+stopwatch stpwtch(.clk(clk_1Hz), .rst(.rst(btnC)), .en(run & ~mode), .state(stpwtch_out));
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
-timer tmr(.clk(clk_1Hz), .rst(btnC_1Hz), .en(run & mode), .load(load), .load_value(load_value), .state(timer_out));
+timer tmr(.clk(clk_1Hz), .rst(.rst(btnC)), .en(run & mode), .load(load), .load_value(load_value), .state(timer_out));
 
 assign led[8:3] = stpwtch_out;
 assign led[15:10] = timer_out;
