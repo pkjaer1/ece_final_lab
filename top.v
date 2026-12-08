@@ -49,9 +49,13 @@ wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in time
 wire [5:0] stpwtch_out;
 wire [5:0] timer_out;
 
+// stupid clock was misfiring and the bits for the stopwatch were fighting out of turn
+wire clk_1Hz_g;
+BUFG clk_1Hz_bufg(.I(clk_1Hz), .O(clk_1Hz_g));
+
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
-stopwatch stpwtch(.clk(clk_1Hz), .rst(btnC), .en(run & ~mode), .state(stpwtch_out));
+stopwatch stpwtch(.clk(clk_1Hz_g), .rst(btnC), .en(run & ~mode), .state(stpwtch_out));
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
