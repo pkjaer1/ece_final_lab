@@ -9,10 +9,7 @@ module timer(
 );
     wire [5:0] next_state;
     wire [5:0] to_load;
-    wire [5:0] dff_input;    
-
-    // state is already driven by flip flops we dont need this
-    //assign state = load_value;
+    wire [5:0] dff_input;
     
     assign next_state[0] = ~state[0];
     assign next_state[1] = state[1] ^ ~state[0];
