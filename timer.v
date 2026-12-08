@@ -10,7 +10,9 @@ module timer(
     wire [5:0] next_state;
     wire [5:0] to_load;
     wire [5:0] dff_input;
-    
+
+    // down-counter
+    // each bit flips when all lower bits are 0
     assign next_state[0] = ~state[0];
     assign next_state[1] = state[1] ^ ~state[0];
     assign next_state[2] = state[2] ^ (~state[0] & ~state[1]);
@@ -18,9 +20,12 @@ module timer(
     assign next_state[4] = state[4] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3]);
     assign next_state[5] = state[5] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4]);
 
+    // stop at 0 instead of wrapping to 63
     wire at_zero = ~(state[0] | state[1] | state[2] | state[3] | state[4] | state[5]);
-    
+
+    // count or hold (en)
     mux s1(.sel(en & ~at_zero), .A(state), .B(next_state), .y(to_load));
+    // load wins over everything
     mux s2(.sel(load), .A(to_load), .B(load_value), .y(dff_input));
     
     dff state_bit0(.clk(clk), .reset(rst), .D(dff_input[0]), .Q(state[0]));
